@@ -7,8 +7,9 @@ Si-O bonding and Q^n speciation, ring statistics (one shortest ring per O-Si-O
 corner, self-image rings flagged), bond-angle distributions, partial and total
 g(r), D(r), the neutron Faber-Ziman S(q) evaluated on the reciprocal lattice of
 each cell, unweighted ensemble averages with bootstrap confidence intervals, and
-the fictive-temperature extrapolation of Raman ring concentrations. No structure
-data are included.
+the fictive-temperature extrapolation of Raman ring concentrations. All 4143
+relaxed structures analyzed in the paper, with their DFT energies, are in
+`data/relaxed_structures/` (see `data/README.md`).
 
 If you use this code, please cite:
 
@@ -42,7 +43,7 @@ from pathlib import Path
 from pymatgen.core import Structure
 from sio2_rsl import ensemble, rings
 
-obs = [ensemble.analyze(Structure.from_file(p)) for p in Path('relaxed').glob('*.vasp')]
+obs = [ensemble.analyze(Structure.from_file(p)) for p in Path('data/relaxed_structures').glob('24_*.vasp')]
 R = np.array([rings.rings_per_si(o['rings']) for o in obs])  # R_n per structure
 lo, hi = ensemble.bootstrap_ci(R)                            # 2000 resamples, 95%
 print('3MR per Si:', R[:, 3].mean(), (lo[3], hi[3]))
